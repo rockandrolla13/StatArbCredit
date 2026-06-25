@@ -1,0 +1,13 @@
+# PDFs excluded (push markdown/tex sources only)
+*.pdf
+
+# Third-party Deutsche Bank "Quantcraft" research — marked DO NOT REDISTRIBUTE.
+# Excluded from this public repository.
+QuantCraft
+QuantCraft/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

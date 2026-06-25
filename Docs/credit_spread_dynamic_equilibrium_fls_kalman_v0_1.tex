@@ -1,0 +1,2846 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{booktabs,longtable,array,mathtools,bm,amsthm}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{keybox}{colback=blue!3!white,colframe=blue!45!black,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt}
+\newtcolorbox{warningbox}{colback=orange!4!white,colframe=orange!55!black,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Dynamic Equilibrium Estimation for Credit Spread Statistical Arbitrage},
+  colorlinks=true,
+  linkcolor={NavyBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={NavyBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Dynamic Equilibrium Estimation for Credit Spread Statistical
+Arbitrage}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Flexible Least Squares, Kalman Filtering, Liquidity-Aware
+Innovations, Cointegration, and Mean-Reversion Control}
+\author{}
+\date{25 June 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Executive verdict}\label{executive-verdict}
+
+The flexible-least-squares paper adds a useful
+\textbf{dynamic-estimation layer} to the spread-curve framework. It does
+not add a complete statistical-arbitrage strategy, and its historical
+trading experiment should not be treated as evidence that credit
+residuals converge.
+
+Its genuinely useful contribution is the controlled relaxation of a
+static hedge-ratio assumption. A regression relation can evolve
+gradually:
+
+\[
+y_t = x_t^\top \beta_t + \varepsilon_t,
+\]
+
+while the coefficient path is regularized:
+
+\[
+\min_{\beta_{1:T}}
+\sum_{t=1}^{T}\left(y_t-x_t^\top\beta_t\right)^2
++\mu\sum_{t=2}^{T}\left\|\beta_t-\beta_{t-1}\right\|_2^2.
+\]
+
+This optimization has a state-space interpretation. In the simplest
+form,
+
+\[
+\beta_t=\beta_{t-1}+u_t,
+\qquad
+u_t=y_t-x_t^\top\beta_t,
+\]
+
+with process variance for \(u_t\) inversely related to the FLS
+smoothness penalty. The Kalman representation makes online updating,
+forecast uncertainty, missing observations, and bond-specific
+measurement noise natural.
+
+For credit, the method belongs \textbf{after economic curve construction
+and before convergence forecasting}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bond prices}
+\NormalTok{  {-}\textgreater{} survival{-}curve valuation and par{-}adjusted spread}
+\NormalTok{  {-}\textgreater{} leave{-}one{-}out issuer / sector fair{-}value variables}
+\NormalTok{  {-}\textgreater{} dynamic equilibrium estimator (FLS / Kalman)}
+\NormalTok{  {-}\textgreater{} latent residual and innovation uncertainty}
+\NormalTok{  {-}\textgreater{} cointegration / AR / OU convergence model}
+\NormalTok{  {-}\textgreater{} RPV01 P\&L forecast, costs, hedge construction, and portfolio constraints}
+\end{Highlighting}
+\end{Shaded}
+
+The recommended production model is not a free-running dynamic
+regression. It is a \textbf{two-timescale state-space model}:
+
+\[
+\begin{aligned}
+s^{PA}_{i,t} &= x_{i,t}^\top\beta_{i,t}+z_{i,t}+\nu_{i,t},\\
+\beta_{i,t} &= \bar\beta_i+\Phi_{\beta,i}(\beta_{i,t-1}-\bar\beta_i)+u_{i,t},\\
+z_{i,t} &= \mu_{z,i}+\phi_{i,t}(z_{i,t-1}-\mu_{z,i})+\eta_{i,t},\\
+\nu_{i,t} &\sim (0,R_{i,t}).
+\end{aligned}
+\]
+
+The equilibrium coefficients \(\beta\) must move slowly. The residual
+\(z\) is the faster candidate convergence state. The bond-date
+observation variance \(R_{i,t}\) must rise when a mark is stale,
+dispersed, or otherwise unreliable.
+
+\begin{quote}
+\textbf{Bottom line.} Retain the paper as a reference for dynamic hedge
+ratios, online state estimation, and uncertainty-aware innovations. Do
+not use its sign-reversal rule or gross backtest as validation of credit
+convergence alpha.
+\end{quote}
+
+\section{1. Scope and relationship to the existing spread-curve
+implementation}\label{scope-and-relationship-to-the-existing-spread-curve-implementation}
+
+\subsection{1.1 Economic valuation remains the first
+layer}\label{economic-valuation-remains-the-first-layer}
+
+The credit implementation already has an economically coherent valuation
+layer:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  risky cash flows are priced using risk-free discount factors, survival
+  probabilities, and recovery;
+\item
+  survival curves are fitted rather than smoothing raw Z-spreads;
+\item
+  par-adjusted spread removes the premium/discount-bond distortion;
+\item
+  a leave-one-out fitted curve gives a bond-specific fair-value
+  reference;
+\item
+  RPV01 maps a spread dislocation into approximate price P\&L;
+\item
+  carry, rolldown, and relative-value convergence are separated to avoid
+  double counting.
+\end{enumerate}
+
+For bond \(i\) on date \(t\), write
+
+\[
+e^{\text{curve}}_{i,t}
+=
+s^{PA}_{i,t}-\widehat{s}_{-i,t}(T_{i,t}),
+\]
+
+where \(\widehat{s}_{-i,t}\) is fitted without bond \(i\). The
+first-order price value of a spread dislocation is
+
+\[
+\Delta P_{i,t}\approx -100\,\Pi_{i,t}\,\Delta s_{i,t},
+\]
+
+where \(\Pi_{i,t}\) is the bond's risky PV01 per unit notional under the
+implementation's spread convention.
+
+FLS and Kalman filtering do \textbf{not} replace this layer. They answer
+a later question: how should the relation between the observed bond
+spread and its fair-value drivers evolve through time?
+
+\subsection{1.2 Why a second equilibrium layer may be
+useful}\label{why-a-second-equilibrium-layer-may-be-useful}
+
+A raw curve residual assumes that the fitted curve enters with
+coefficient one and zero intercept:
+
+\[
+s^{PA}_{i,t}=\widehat{s}_{-i,t}(T_{i,t})+e_{i,t}.
+\]
+
+That restriction is attractive and often should be retained. It can
+nevertheless be too rigid when:
+
+\begin{itemize}
+\tightlist
+\item
+  a bond has a persistent issue-specific premium;
+\item
+  the issuer's bonds have changing sensitivity to sector or market
+  spreads;
+\item
+  a sovereign or cross-currency component changes gradually;
+\item
+  a bond's liquidity status changes through issuance, index entry,
+  ageing, or declining outstanding amount;
+\item
+  a pair or basket hedge ratio drifts through time.
+\end{itemize}
+
+A dynamic equilibrium layer lets these persistent relations move without
+forcing every deviation into the tradable residual.
+
+\subsection{1.3 The three quantities that must not be
+conflated}\label{the-three-quantities-that-must-not-be-conflated}
+
+The implementation should distinguish:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Economic meaning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where it belongs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Persistent liquidity premium & Compensation for holding a structurally
+less liquid bond & Fair-value regressors or a slow latent state \\
+Measurement noise & Uncertainty in the current observed spread because
+the mark is stale or dispersed & Observation variance \(R_{i,t}\) \\
+Execution cost & Bid-offer, market impact, borrow, financing, and hedge
+slippage & Expected-return hurdle and optimizer \\
+\end{longtable}
+
+Using one generic ``liquidity score'' for all three creates
+identification errors. A stale quote should be downweighted, not
+automatically classified as a cheap bond. A structurally illiquid bond
+can be fairly priced after allowing for its premium, but still expensive
+to trade.
+
+\section{2. Flexible least squares in
+detail}\label{flexible-least-squares-in-detail}
+
+\subsection{2.1 Static regression and its
+limitation}\label{static-regression-and-its-limitation}
+
+For a static linear model,
+
+\[
+y_t=x_t^\top\beta+\varepsilon_t,
+\]
+
+ordinary least squares minimizes
+
+\[
+C_{OLS}(\beta)=\sum_{t=1}^{T}(y_t-x_t^\top\beta)^2.
+\]
+
+The static coefficient assumption is often stronger than the economic
+hypothesis. A relationship can be persistent without being constant.
+
+\subsection{2.2 The FLS objective}\label{the-fls-objective}
+
+Flexible least squares estimates a full coefficient path. In the
+scalar-penalty version used by the paper,
+
+\[
+C_{FLS}(\beta_{1:T};\mu)
+=
+\sum_{t=1}^{T}(y_t-x_t^\top\beta_t)^2
++
+\mu\sum_{t=2}^{T}(\beta_t-\beta_{t-1})^\top(\beta_t-\beta_{t-1}),
+\]
+
+where \(\mu\ge 0\) controls smoothness.
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mu\rightarrow\infty\): coefficient changes are extremely costly and
+  the solution approaches static OLS.
+\item
+  \(\mu\rightarrow 0\): coefficients can move nearly freely and may
+  absorb noise or the very dislocation intended for trading.
+\end{itemize}
+
+The paper also uses the parameterization
+
+\[
+\mu=\frac{1-\delta}{\delta},
+\qquad 0<\delta<1,
+\]
+
+under which larger \(\delta\) corresponds to faster coefficient
+adaptation.
+
+\subsection{2.3 General weighted FLS}\label{general-weighted-fls}
+
+The production version should allow heteroskedastic observations and
+structured coefficient evolution:
+
+\[
+\begin{aligned}
+C(\beta_{1:T})
+={}&
+\sum_{t=1}^{T}
+(y_t-x_t^\top\beta_t)^\top R_t^{-1}(y_t-x_t^\top\beta_t)\\
+&+
+\sum_{t=2}^{T}
+(\beta_t-G_t\beta_{t-1}-c_t)^\top
+Q_t^{-1}
+(\beta_t-G_t\beta_{t-1}-c_t).
+\end{aligned}
+\]
+
+This form permits:
+
+\begin{itemize}
+\tightlist
+\item
+  a different observation variance for every bond and date;
+\item
+  different process variances for intercept, issuer beta, sector beta,
+  and liquidity beta;
+\item
+  mean-reverting coefficients rather than random walks;
+\item
+  parameter restrictions through \(G_t\), \(c_t\), and \(Q_t\).
+\end{itemize}
+
+For example, a beta anchored near one can use
+
+\[
+\beta_t-1=\rho_\beta(\beta_{t-1}-1)+u_t,
+\qquad |\rho_\beta|<1.
+\]
+
+\subsection{2.4 Offline normal equations and the block-tridiagonal
+system}\label{offline-normal-equations-and-the-block-tridiagonal-system}
+
+For the simple scalar-penalty model, differentiating with respect to an
+interior coefficient vector \(\beta_t\) gives
+
+\[
+(x_tx_t^\top+2\mu I)\beta_t
+-
+\mu\beta_{t-1}
+-
+\mu\beta_{t+1}
+=
+x_ty_t,
+\qquad 1<t<T.
+\]
+
+The boundaries are
+
+\[
+(x_1x_1^\top+\mu I)\beta_1-\mu\beta_2=x_1y_1,
+\]
+
+\[
+(x_Tx_T^\top+\mu I)\beta_T-\mu\beta_{T-1}=x_Ty_T.
+\]
+
+Stacking all coefficients produces a block-tridiagonal linear system.
+This is useful for:
+
+\begin{itemize}
+\tightlist
+\item
+  retrospective research and smoothing;
+\item
+  diagnosing whether online estimates lag the final full-sample path;
+\item
+  efficient sparse numerical solution;
+\item
+  simulation tests where the true coefficient path is known.
+\end{itemize}
+
+\subsection{2.5 MAP interpretation}\label{map-interpretation}
+
+Suppose
+
+\[
+\begin{aligned}
+\beta_t &= G_t\beta_{t-1}+c_t+u_t,
+&u_t&\sim N(0,Q_t),\\
+y_t &= x_t^\top\beta_t+\nu_t,
+&\nu_t&\sim N(0,R_t).
+\end{aligned}
+\]
+
+Ignoring constants, the negative log posterior of the complete state
+path is the weighted FLS objective above. Because the posterior is
+Gaussian, its mode and mean coincide.
+
+A useful nuance is:
+
+\begin{itemize}
+\tightlist
+\item
+  minimizing over the \textbf{whole path conditional on all
+  observations} corresponds to a Kalman smoother / Gaussian MAP path;
+\item
+  the \textbf{online} recursion corresponds to the Kalman filter and
+  uses only information available through date \(t\).
+\end{itemize}
+
+For a live strategy, every signal must use the filtered or predicted
+state, never the smoothed state that contains future observations.
+
+\section{3. Kalman-filter
+representation}\label{kalman-filter-representation}
+
+\subsection{3.1 Prediction, innovation, and
+update}\label{prediction-innovation-and-update}
+
+For the random-walk coefficient model,
+
+\[
+\beta_t=\beta_{t-1}+u_t,
+\qquad
+u_t=y_t-x_t^\top\beta_t,
+\]
+
+with \(u_t\sim N(0,Q_t)\) and \(\nu_t\sim N(0,R_t)\), the filter is:
+
+\textbf{State prediction}
+
+\[
+\widehat\beta_{t|t-1}=\widehat\beta_{t-1|t-1},
+\]
+
+\[
+P_{t|t-1}=P_{t-1|t-1}+Q_t.
+\]
+
+\textbf{One-step-ahead innovation}
+
+\[
+v_t=y_t-x_t^\top\widehat\beta_{t|t-1},
+\]
+
+\[
+F_t=x_t^\top P_{t|t-1}x_t+R_t.
+\]
+
+\textbf{Kalman gain}
+
+\[
+K_t=P_{t|t-1}x_tF_t^{-1}.
+\]
+
+\textbf{State update}
+
+\[
+\widehat\beta_{t|t}
+=
+\widehat\beta_{t|t-1}+K_tv_t,
+\]
+
+\[
+P_{t|t}
+=
+P_{t|t-1}-K_tF_tK_t^\top.
+\]
+
+For numerical robustness, the Joseph covariance update is preferable:
+
+\[
+P_{t|t}
+=(I-K_tx_t^\top)P_{t|t-1}(I-K_tx_t^\top)^\top
++K_tR_tK_t^\top.
+\]
+
+\subsection{3.2 Mapping the FLS penalty to process
+noise}\label{mapping-the-fls-penalty-to-process-noise}
+
+In the normalization used by the paper, \(R=1\) and
+
+\[
+Q=\mu^{-1}I.
+\]
+
+More generally, if \(Q=qI\) and \(R=r\), the path objective contains the
+relative penalty
+
+\[
+\mu=\frac{r}{q}.
+\]
+
+Only the ratio determines the smoothness of the conditional mean in this
+simple scalar setting. In a richer credit model, the absolute scales
+also matter for forecast variance, likelihood, and uncertainty-adjusted
+signal strength.
+
+\subsection{3.3 What the Kalman representation
+adds}\label{what-the-kalman-representation-adds}
+
+The representation is accretive because it gives:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{online updating:} no arbitrary refit of a rolling regression
+  is required;
+\item
+  \textbf{uncertainty:} \(P_{t|t-1}\) and \(F_t\) quantify uncertainty
+  in equilibrium and the next observation;
+\item
+  \textbf{heteroskedastic observations:} \(R_{i,t}\) can vary by bond
+  and date;
+\item
+  \textbf{missing data:} the update can be skipped when no valid
+  observation exists;
+\item
+  \textbf{likelihood-based tuning:} \(Q\), \(R\), and transition
+  parameters can be selected from the innovation likelihood;
+\item
+  \textbf{diagnostics:} standardized innovations should be approximately
+  centered, serially uncorrelated, and correctly scaled if the model is
+  adequate.
+\end{enumerate}
+
+\subsection{3.4 Innovation likelihood}\label{innovation-likelihood}
+
+Under Gaussian errors, the log likelihood is
+
+\[
+\ell(\theta)
+=-\frac{1}{2}\sum_{t=1}^{T}
+\left[
+\log(2\pi)+\log|F_t|+v_t^\top F_t^{-1}v_t
+\right],
+\]
+
+where \(\theta\) contains process variances, observation-variance
+parameters, and state-transition parameters.
+
+This likelihood is a natural tuning objective, but maximizing it without
+economic restrictions can allocate too much variation to coefficient
+drift. Economic priors, hierarchical shrinkage, and out-of-sample
+convergence P\&L must constrain the solution.
+
+\subsection{3.5 Filtering versus
+smoothing}\label{filtering-versus-smoothing}
+
+A Rauch-Tung-Striebel smoother uses all observations through \(T\) to
+estimate past states. Starting from the final filtered state, it works
+backward:
+
+\[
+J_t=P_{t|t}G_{t+1}^\top P_{t+1|t}^{-1},
+\]
+
+\[
+\widehat a_{t|T}
+=
+\widehat a_{t|t}
++J_t(\widehat a_{t+1|T}-\widehat a_{t+1|t}),
+\]
+
+\[
+P_{t|T}
+=
+P_{t|t}
++J_t(P_{t+1|T}-P_{t+1|t})J_t^\top.
+\]
+
+Smoothed states are useful for model diagnosis and historical
+decomposition. They are not admissible live trading signals.
+
+\section{4. Credit-specific state-space
+architecture}\label{credit-specific-state-space-architecture}
+
+\subsection{4.1 Choice of observation}\label{choice-of-observation}
+
+The target should be economically comparable across bonds:
+
+\[
+y_{i,t}=s^{PA}_{i,t}.
+\]
+
+Raw Z-spread is a poor target because coupon and dollar-price effects
+can be mistaken for relative value. A return residual is also a
+different object: it describes contemporaneous unexplained P\&L, not a
+level misalignment against a spread curve.
+
+\subsection{4.2 Candidate fair-value
+drivers}\label{candidate-fair-value-drivers}
+
+A practical feature vector is
+
+\[
+x_{i,t}
+=
+\begin{bmatrix}
+1\\
+\widehat s^{\text{issuer}}_{-i,t}(T_{i,t})\\
+s^{\text{sector/rating}}_t(T_{i,t})\\
+s^{\text{market}}_t\\
+s^{\text{sovereign}}_t\\
+L^{\text{premium}}_{i,t}
+\end{bmatrix}.
+\]
+
+The vector need not include every variable for every strategy. Economic
+parsimony is preferable to explaining as much in-sample variance as
+possible.
+
+The most important variable is normally the leave-one-out issuer curve.
+Sector, rating, sovereign, and market variables should enter only when
+they correspond to an exposure that will be hedged or intentionally
+retained.
+
+\subsection{4.3 Slow dynamic equilibrium plus fast
+residual}\label{slow-dynamic-equilibrium-plus-fast-residual}
+
+Define the augmented state
+
+\[
+a_{i,t}
+=
+\begin{bmatrix}
+\beta_{i,t}\\
+z_{i,t}
+\end{bmatrix}.
+\]
+
+For fixed residual persistence \(\phi_i\), a linear Gaussian
+specification is
+
+\[
+y_{i,t}=H_{i,t}a_{i,t}+\nu_{i,t},
+\qquad
+H_{i,t}=\begin{bmatrix}x_{i,t}^\top&1\end{bmatrix},
+\]
+
+\[
+a_{i,t}=c_i+G_i a_{i,t-1}+w_{i,t},
+\]
+
+where
+
+\[
+G_i=
+\begin{bmatrix}
+\Phi_{\beta,i}&0\\
+0&\phi_i
+\end{bmatrix},
+\qquad
+c_i=
+\begin{bmatrix}
+(I-\Phi_{\beta,i})\bar\beta_i\\
+(1-\phi_i)\mu_{z,i}
+\end{bmatrix},
+\]
+
+and
+
+\[
+w_{i,t}\sim N(0,Q_{a,i,t}),
+\qquad
+\nu_{i,t}\sim N(0,R_{i,t}).
+\]
+
+This model separates:
+
+\begin{itemize}
+\tightlist
+\item
+  slow changes in equilibrium loadings \(\beta\);
+\item
+  a faster latent dislocation \(z\);
+\item
+  observation error \(\nu\).
+\end{itemize}
+
+\subsection{4.4 Structured process
+covariance}\label{structured-process-covariance}
+
+Do not use an unrestricted common \(qI\) by default. A more defensible
+matrix is
+
+\[
+Q_{a,i,t}
+=
+\operatorname{diag}
+\left(
+q_{\alpha,i},
+q_{\text{issuer},i},
+q_{\text{sector},i},
+q_{\text{market},i},
+q_{\text{sovereign},i},
+q_{\text{liq-premium},i},
+q_{z,i}
+\right).
+\]
+
+Typical restrictions are:
+
+\begin{itemize}
+\tightlist
+\item
+  \(q_{\text{issuer}}\) very small, often with prior mean one;
+\item
+  \(q_{\text{sector}}\) and \(q_{\text{market}}\) small to moderate;
+\item
+  \(q_{\text{liquidity premium}}\) slow but able to respond to
+  structural issue changes;
+\item
+  \(q_z\) materially larger than slow-beta process variances, so a
+  temporary dislocation is not immediately absorbed into fair value.
+\end{itemize}
+
+\subsection{4.5 Hierarchical estimation}\label{hierarchical-estimation}
+
+Many bonds have short histories. Bond-by-bond unconstrained estimation
+of all state parameters is unstable. Use partial pooling:
+
+\[
+\log q_{z,i}
+=
+\gamma_0
++
+\gamma_{\text{rating}(i)}
++
+\gamma_{\text{sector}(i)}
++
+\gamma_{\text{maturity bucket}(i)}
++b_i,
+\]
+
+with \(b_i\) shrunk toward zero. The same principle applies to
+\(R_{i,t}\) coefficients, long-run residual mean, and persistence.
+
+\section{5. Liquidity on a per-bond
+basis}\label{liquidity-on-a-per-bond-basis}
+
+\subsection{5.1 The answer}\label{the-answer}
+
+Liquidity is primarily a \textbf{bond-by-date} quantity. It also has
+issuer, sector, rating, currency, venue, and market-wide components, but
+those common components do not remove the need for issue-level
+measurement.
+
+\subsection{5.2 Observation variance}\label{observation-variance}
+
+Set
+
+\[
+R_{i,t}=R_{\min}+\exp(\theta^\top h_{i,t}),
+\]
+
+where \(h_{i,t}\) can contain standardized versions of:
+
+\begin{itemize}
+\tightlist
+\item
+  bid-offer spread;
+\item
+  time since last executable quote or trade;
+\item
+  number of trades or RFQs;
+\item
+  quote-source dispersion;
+\item
+  dealer count;
+\item
+  TRACE or venue volume;
+\item
+  price-revision frequency;
+\item
+  days since issuance and residual amount outstanding;
+\item
+  index membership and benchmark status;
+\item
+  whether the observation is dealer composite, evaluated price, or
+  transaction.
+\end{itemize}
+
+A large \(R_{i,t}\) lowers the Kalman gain. The state then moves less in
+response to an unreliable observation.
+
+\subsection{5.3 Estimating the observation-noise
+model}\label{estimating-the-observation-noise-model}
+
+Possible calibration targets include:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  variance of transaction price minus contemporaneous composite mid;
+\item
+  next-valid-trade revision from the current mark;
+\item
+  cross-dealer dispersion;
+\item
+  variance of same-day quote updates after controlling for common curve
+  moves;
+\item
+  realized filter innovations in a highly liquid reference set.
+\end{enumerate}
+
+A practical model is
+
+\[
+\log \widehat{\operatorname{Var}}(\epsilon^{\text{mark}}_{i,t})
+=
+\theta_0+\theta^\top h_{i,t}+u_{i,t}^{(R)},
+\]
+
+estimated hierarchically and capped to prevent extreme gains or complete
+filter shutdown.
+
+\subsection{5.4 Persistent liquidity
+premium}\label{persistent-liquidity-premium}
+
+Measurement uncertainty is not the same as a fair-value liquidity
+premium. A separate term can be modeled as
+
+\[
+\ell^{\star}_{i,t}
+=
+\gamma^\top g_{i,t}+b_{i,t},
+\]
+
+where \(g_{i,t}\) contains structural liquidity characteristics and
+\(b_{i,t}\) is a slow state. Then
+
+\[
+y_{i,t}=x_{i,t}^\top\beta_{i,t}+\ell^{\star}_{i,t}+z_{i,t}+\nu_{i,t}.
+\]
+
+A positive residual after this adjustment is closer to issue-specific
+cheapness rather than generic illiquidity compensation.
+
+\subsection{5.5 Missing and stale
+observations}\label{missing-and-stale-observations}
+
+Do not mechanically carry a stale spread forward as a fresh observation.
+Options are:
+
+\begin{itemize}
+\tightlist
+\item
+  mark the observation missing and perform only the prediction step;
+\item
+  use the stale value but increase \(R_{i,t}\) sharply with quote age;
+\item
+  use interval or censored filtering when only bid and offer bounds are
+  known;
+\item
+  update with an executable side rather than a non-executable composite
+  if the strategy will cross that side.
+\end{itemize}
+
+\subsection{5.6 Robust filtering}\label{robust-filtering}
+
+Credit observations can contain bad prints and discontinuous repricing.
+Robust alternatives include:
+
+\begin{itemize}
+\tightlist
+\item
+  Student-\(t\) observation errors;
+\item
+  Huberized innovation updates;
+\item
+  innovation clipping with an explicit data-quality flag;
+\item
+  mixture models for normal observations and outliers;
+\item
+  change-point states that temporarily increase \(Q\) rather than
+  treating every jump as noise.
+\end{itemize}
+
+Robustification should not suppress true credit events. Event flags, CDS
+moves, equity gaps, and cross-bond confirmation help distinguish a bad
+mark from genuine information.
+
+\section{6. The dislocation signal}\label{the-dislocation-signal}
+
+\subsection{6.1 Use the pre-update
+innovation}\label{use-the-pre-update-innovation}
+
+The one-step innovation is
+
+\[
+v_{i,t}
+=
+s^{PA}_{i,t}-H_{i,t}\widehat a_{i,t|t-1}.
+\]
+
+Its variance is
+
+\[
+F_{i,t}
+=
+H_{i,t}P_{i,t|t-1}H_{i,t}^\top+R_{i,t}.
+\]
+
+The standardized innovation is
+
+\[
+Z^{\text{innov}}_{i,t}
+=
+\frac{v_{i,t}}{\sqrt{F_{i,t}}}.
+\]
+
+This should be the primary surprise statistic because it is computed
+\textbf{before} the observation changes the fitted equilibrium.
+
+\subsection{6.2 Why the post-update residual is
+weaker}\label{why-the-post-update-residual-is-weaker}
+
+After updating,
+
+\[
+\widehat a_{i,t|t}
+=
+\widehat a_{i,t|t-1}+K_{i,t}v_{i,t}.
+\]
+
+The post-update fitting error is mechanically shrunk. If \(Q_\beta\) is
+too large, the filter can almost erase the residual by moving the
+equilibrium coefficients. A strategy based on the post-update error can
+therefore understate the most interesting dislocations.
+
+\subsection{6.3 Innovation versus latent
+residual}\label{innovation-versus-latent-residual}
+
+The innovation contains both latent dislocation and observation noise.
+The filtered posterior of \(z_{i,t}\) provides a second signal:
+
+\[
+Z^{z}_{i,t}
+=
+\frac{\widehat z_{i,t|t}-\mu_{z,i}}
+{\sqrt{\operatorname{Var}(z_{i,t}|\mathcal F_t)}}.
+\]
+
+Recommended use:
+
+\begin{itemize}
+\tightlist
+\item
+  \(Z^{\text{innov}}\): entry surprise and data-quality-aware
+  dislocation;
+\item
+  \(Z^z\): persistent latent mispricing estimate;
+\item
+  expected convergence P\&L: final ranking and sizing metric.
+\end{itemize}
+
+\subsection{6.4 Economic conversion}\label{economic-conversion}
+
+If the expected fraction of residual closure over horizon \(h\) is
+\(q_i(h)\), the approximate relative-value P\&L for a long cheap bond is
+
+\[
+\mathbb E[\mathrm{RV\ P\&L}_{i,t\rightarrow t+h}]
+\approx
+100\,\Pi_{i,t+h}\,q_i(h)\,[\widehat z_{i,t}-\mu_{z,i}].
+\]
+
+The net score is
+
+\[
+\mu^{\text{net}}_{i,t}(h)
+=
+\mathrm{Carry}_{i,t}(h)
++
+\mathrm{Rolldown}_{i,t}(h)
++
+\mathrm{RV}_{i,t}(h)
+-
+TC_{i,t}(h)
+-
+FC_{i,t}(h)
+-
+EL_{i,t}(h).
+\]
+
+A statistically large innovation is not sufficient if the expected
+spread closure does not exceed transaction cost, financing, borrow, and
+event-risk hurdles.
+
+\section{7. Cointegration: what it is and where it
+belongs}\label{cointegration-what-it-is-and-where-it-belongs}
+
+\subsection{7.1 Returns regression is not
+cointegration}\label{returns-regression-is-not-cointegration}
+
+A regression of contemporaneous daily returns,
+
+\[
+r^{\text{target}}_t=r_t^\top\beta_t+s_t,
+\]
+
+can produce an unexplained return \(s_t\). It does not establish that a
+combination of spread or price \textbf{levels} is stationary.
+Cointegration is a statement about non-stationary levels sharing one or
+more common stochastic trends.
+
+The relevant credit hypothesis is closer to
+
+\[
+s^{PA}_{i,t}
+=
+\alpha_i+\beta_i f_{i,t}+z_{i,t},
+\]
+
+where \(f_{i,t}\) is a fair-value level and \(z_{i,t}\) is stationary.
+
+\subsection{7.2 Static Engle-Granger
+workflow}\label{static-engle-granger-workflow}
+
+For a candidate pair or bond-versus-curve relation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  establish that the spread levels are persistent and plausibly \(I(1)\)
+  over the test sample;
+\item
+  estimate the long-run relation using only training data;
+\item
+  test the residual for stationarity with finite-sample or bootstrap
+  critical values;
+\item
+  test stability across subperiods and around known credit events;
+\item
+  estimate an error-correction model;
+\item
+  validate convergence and P\&L out of sample.
+\end{enumerate}
+
+The first-stage relation is
+
+\[
+y_t=\alpha+\beta x_t+z_t.
+\]
+
+A simple error-correction model is
+
+\[
+\Delta y_t
+=
+\lambda z_{t-1}
++
+\gamma\Delta x_t
++\varepsilon_t,
+\qquad \lambda<0.
+\]
+
+The expected tendency to close a positive equilibrium error is carried
+by \(\lambda<0\).
+
+\subsection{7.3 Johansen and basket
+relations}\label{johansen-and-basket-relations}
+
+For \(m\) spread levels collected in \(Y_t\), a VECM is
+
+\[
+\Delta Y_t
+=
+\Pi Y_{t-1}
++
+\sum_{k=1}^{p-1}\Gamma_k\Delta Y_{t-k}
++\varepsilon_t,
+\]
+
+with
+
+\[
+\Pi=\alpha\beta^\top.
+\]
+
+The columns of \(\beta\) define stationary combinations; \(\alpha\)
+describes which instruments adjust to disequilibrium. This is useful
+for:
+
+\begin{itemize}
+\tightlist
+\item
+  three-bond issuer butterflies;
+\item
+  bond/CDS baskets;
+\item
+  issuer-versus-peer baskets;
+\item
+  multiple maturity nodes on a constant-maturity curve.
+\end{itemize}
+
+The statistical cointegrating vector is not automatically an executable
+hedge. It must be converted into notionals and then projected onto rates
+DV01, spread DV01, curve, issuer, sector, and jump-to-default
+constraints.
+
+\subsection{7.4 Dynamic cointegration}\label{dynamic-cointegration}
+
+A slowly varying equilibrium can be written
+
+\[
+q_{t-1}
+=
+y_{t-1}-\alpha_{t-1}-\beta_{t-1}x_{t-1},
+\]
+
+\[
+\Delta y_t
+=
+\lambda_t q_{t-1}
++
+\Gamma_t^\top\Delta x_t
++\varepsilon_t,
+\qquad \lambda_t<0,
+\]
+
+with state equations for \(\alpha_t\), \(\beta_t\), and possibly
+\(\lambda_t\).
+
+This is more faithful to a changing credit relationship than a
+return-only FLS regression. It also creates a difficult identification
+problem: if \(\beta_t\) can move quickly, almost any disequilibrium can
+be explained away by changing the equilibrium.
+
+\subsection{7.5 Testing caveat with dynamic
+betas}\label{testing-caveat-with-dynamic-betas}
+
+Standard Engle-Granger residual critical values assume a fixed
+first-stage cointegrating vector estimated under a particular asymptotic
+scheme. They do not retain their usual interpretation after freely
+fitting a rapidly varying \(\beta_t\).
+
+A defensible process is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  establish a static or tightly regularized long-run relation;
+\item
+  allow only slow beta drift;
+\item
+  use bootstrap or simulation under the complete state-space model;
+\item
+  monitor out-of-sample residual decay rather than relying only on
+  in-sample unit-root p-values;
+\item
+  suspend trading when posterior convergence probability weakens.
+\end{enumerate}
+
+\subsection{7.6 When cointegration adds
+value}\label{when-cointegration-adds-value}
+
+Cointegration is most useful when the traded relation is directly
+observable and hedgeable:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cointegration value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Same-issuer bond pair & High, provided legal entity, seniority,
+currency, and optionality are aligned \\
+Three-bond butterfly & High, especially with a stable one-dimensional
+stationary combination \\
+Bond versus own issuer curve & Medium-high; the curve is estimated
+rather than directly traded, so hedge construction matters \\
+Issuer versus peer basket & Medium; fundamentals and regime changes can
+create persistent breaks \\
+Rating compression/decompression & Lower as a pure cointegration
+problem; better treated as a factor and regime model \\
+Cash-CDS basis & Medium-high, but deliverability, funding, recovery, and
+liquidity create structural basis components \\
+\end{longtable}
+
+\section{8. Measuring mean reversion}\label{measuring-mean-reversion}
+
+\subsection{8.1 Stationarity is not
+enough}\label{stationarity-is-not-enough}
+
+A stationary residual may revert too slowly to cover costs, may have
+unstable parameters, or may jump during credit events. The strategy
+requires a horizon-specific estimate of expected closure and
+uncertainty.
+
+\subsection{8.2 AR(1) model}\label{ar1-model}
+
+For a centered residual,
+
+\[
+z_t-\mu
+=
+\phi(z_{t-1}-\mu)+\eta_t,
+\qquad \eta_t\sim N(0,\sigma_\eta^2),
+\]
+
+mean reversion requires
+
+\[
+|\phi|<1.
+\]
+
+The conditional expectation is
+
+\[
+\mathbb E_t[z_{t+h}]
+=
+\mu+\phi^h(z_t-\mu).
+\]
+
+The expected residual closure is
+
+\[
+\mathbb E_t[z_t-z_{t+h}]
+=
+(1-\phi^h)(z_t-\mu).
+\]
+
+Define
+
+\[
+q(h)=1-\phi^h.
+\]
+
+This is the natural convergence fraction for expected-return
+calculations.
+
+The forecast variance is
+
+\[
+\operatorname{Var}_t(z_{t+h})
+=
+\sigma_\eta^2\sum_{j=0}^{h-1}\phi^{2j}
+=
+\sigma_\eta^2\frac{1-\phi^{2h}}{1-\phi^2}.
+\]
+
+\subsection{8.3 Half-life}\label{half-life}
+
+For \(0<\phi<1\), the discrete half-life is
+
+\[
+h_{1/2}
+=
+\frac{\log(1/2)}{\log\phi}.
+\]
+
+When sampling interval is \(\Delta\), the equivalent OU speed is
+
+\[
+\kappa=-\frac{\log\phi}{\Delta},
+\]
+
+so
+
+\[
+t_{1/2}=\frac{\log 2}{\kappa}.
+\]
+
+Negative \(\phi\) implies oscillatory reversion and makes the simple
+half-life interpretation less useful. Near-unit-root estimates require
+bias correction, bootstrap intervals, or Bayesian shrinkage.
+
+\subsection{8.4 Ornstein-Uhlenbeck
+model}\label{ornstein-uhlenbeck-model}
+
+In continuous time,
+
+\[
+dz_t=\kappa(\mu-z_t)dt+\sigma dW_t.
+\]
+
+Over interval \(\Delta\),
+
+\[
+z_{t+\Delta}
+=
+\mu+e^{-\kappa\Delta}(z_t-\mu)+\epsilon_{t+\Delta},
+\]
+
+with
+
+\[
+\epsilon_{t+\Delta}
+\sim
+N\left(
+0,
+\frac{\sigma^2}{2\kappa}(1-e^{-2\kappa\Delta})
+\right).
+\]
+
+The OU model is convenient for irregular observation intervals, but a
+corporate-bond mark process also contains asynchronous and
+heteroskedastic measurement error. A state-space OU model is preferable
+to fitting OU directly to stale observed residuals.
+
+\subsection{8.5 Error-correction speed}\label{error-correction-speed}
+
+For the scalar ECM
+
+\[
+\Delta z_t=\lambda z_{t-1}+\varepsilon_t,
+\]
+
+we have
+
+\[
+z_t=(1+\lambda)z_{t-1}+\varepsilon_t.
+\]
+
+Thus
+
+\[
+\phi=1+\lambda,
+\]
+
+and mean reversion requires
+
+\[
+-2<\lambda<0.
+\]
+
+In a multivariate VECM, the adjustment vector \(\alpha\) reveals which
+legs respond to disequilibrium. This matters for execution: a
+theoretically stationary package may converge mainly because the
+supposedly hedging leg moves, not because the target bond corrects.
+
+\subsection{8.6 Direct horizon
+regressions}\label{direct-horizon-regressions}
+
+A model-free alternative estimates closure directly:
+
+\[
+z_{t+h}-z_t
+=
+a_h+b_h z_t+\epsilon_{t+h}.
+\]
+
+Mean reversion implies \(b_h<0\). The expected convergence fraction can
+be estimated as approximately \(-b_h\) after appropriate centering.
+
+Because horizons overlap, standard errors should use block bootstrap,
+Newey-West corrections, or non-overlapping samples. Direct horizon
+regressions are especially useful for validating whether an AR/OU model
+produces realistic multi-week closure forecasts.
+
+\subsection{8.7 First-passage and holding-period
+measures}\label{first-passage-and-holding-period-measures}
+
+Trading relevance is better described by:
+
+\begin{itemize}
+\tightlist
+\item
+  probability of crossing the exit band before a maximum holding period;
+\item
+  expected days to cross;
+\item
+  probability of stop-out before convergence;
+\item
+  distribution of maximum adverse excursion;
+\item
+  expected net P\&L conditional on entry score;
+\item
+  fraction of residual closed after 5, 10, 20, and 60 business days.
+\end{itemize}
+
+For discrete AR models with costs, bands, and jumps, Monte Carlo
+simulation or empirical event studies are generally more reliable than
+forcing a closed-form first-passage approximation.
+
+\subsection{8.8 Time-varying AR model from the follow-up
+paper}\label{time-varying-ar-model-from-the-follow-up-paper}
+
+The follow-up paper models the observed spread as
+
+\[
+y_t=A_t+B_t y_{t-1}+\epsilon_t,
+\]
+
+with dynamic parameters
+
+\[
+A_t=\varphi_1 A_{t-1}+\nu_{1,t},
+\qquad
+B_t=\varphi_2 B_{t-1}+\nu_{2,t}.
+\]
+
+Let
+
+\[
+\theta_t=\begin{bmatrix}A_t\\B_t\end{bmatrix},
+\qquad
+F_t=\begin{bmatrix}1\\y_{t-1}\end{bmatrix},
+\qquad
+\Phi=\operatorname{diag}(\varphi_1,\varphi_2).
+\]
+
+Then
+
+\[
+y_t=F_t^\top\theta_t+\epsilon_t,
+\]
+
+\[
+\theta_t=\Phi\theta_{t-1}+\nu_t.
+\]
+
+Local mean reversion is monitored through
+
+\[
+|B_t|<1.
+\]
+
+A stronger production rule is posterior rather than point-estimate
+based:
+
+\[
+\Pr(|B_t|<1\mid\mathcal F_t)>p_{\min}.
+\]
+
+The paper's component-discounting approach inflates prior state variance
+using separate discount factors for \(A_t\) and \(B_t\). If
+\(P_{t-1}=\operatorname{diag}(p_{11,t-1},p_{22,t-1})\), one convenient
+form is
+
+\[
+V_t=
+\begin{bmatrix}
+\delta_1^{-1}(1-\delta_1)\varphi_1^2p_{11,t-1}&0\\
+0&\delta_2^{-1}(1-\delta_2)\varphi_2^2p_{22,t-1}
+\end{bmatrix}.
+\]
+
+Then the prior variances are inflated by \(1/\delta_1\) and
+\(1/\delta_2\). Smaller \(\delta\) means faster adaptation and greater
+parameter uncertainty.
+
+\subsection{8.9 Recommended mean-reversion
+dashboard}\label{recommended-mean-reversion-dashboard}
+
+For every relationship and horizon, retain:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Metric & Purpose \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AR/OU persistence and confidence interval & Basic decay estimate \\
+Half-life & Intuitive horizon summary \\
+\(q(h)=1-\phi^h\) & Expected closure used in P\&L \\
+Posterior \(\Pr(|B_t|<1)\) & Current mean-reversion eligibility \\
+Direct horizon slope \(b_h\) & Model-free validation \\
+First-passage probability & Exit feasibility \\
+Parameter break score & Structural-change control \\
+Net convergence P\&L by entry decile & Actual economic validation \\
+Innovation whiteness & State-space model adequacy \\
+Stale-mark exposure & Guard against artificial low volatility \\
+\end{longtable}
+
+\section{9. The central identification problem: dynamic beta can absorb
+alpha}\label{the-central-identification-problem-dynamic-beta-can-absorb-alpha}
+
+\subsection{9.1 The problem}\label{the-problem}
+
+Suppose the target bond suddenly widens 25 bp. A flexible model can
+explain the move as:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a temporary residual that should converge; or
+\item
+  a permanent change in intercept or factor beta.
+\end{enumerate}
+
+Both explanations can fit the observation. Without restrictions, the
+decomposition is not identified well enough for trading.
+
+\subsection{9.2 Two-timescale
+restrictions}\label{two-timescale-restrictions}
+
+The main defense is
+
+\[
+\operatorname{Var}(u_{\beta,t})
+\ll
+\operatorname{Var}(\eta_t),
+\]
+
+combined with persistent beta anchors. Practical restrictions include:
+
+\begin{itemize}
+\tightlist
+\item
+  issuer-curve beta prior mean close to one;
+\item
+  sector and market beta drift slower than the target residual
+  half-life;
+\item
+  intercept drift slower than issue-specific convergence;
+\item
+  liquidity-premium state updated from structural variables, not from
+  every spread move;
+\item
+  residual state allowed to react faster than equilibrium coefficients.
+\end{itemize}
+
+\subsection{9.3 Staged versus joint
+estimation}\label{staged-versus-joint-estimation}
+
+Three designs should be compared.
+
+\subsubsection{Staged model}\label{staged-model}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  estimate slow equilibrium betas on a long historical window or
+  hierarchical panel;
+\item
+  freeze or slowly update those betas;
+\item
+  estimate residual mean reversion separately.
+\end{enumerate}
+
+This is easier to audit and less prone to alpha absorption.
+
+\subsubsection{Joint linear state-space
+model}\label{joint-linear-state-space-model}
+
+Estimate \(\beta\) and \(z\) simultaneously using the augmented state.
+This is efficient if \(Q\) is well identified and economically
+constrained.
+
+\subsubsection{Regime-switching model}\label{regime-switching-model}
+
+Allow a discrete state such as normal convergence, liquidity
+dislocation, and fundamental break. This is more realistic but requires
+substantially more data and careful prior control.
+
+\subsection{9.4 Diagnostics for variance
+allocation}\label{diagnostics-for-variance-allocation}
+
+Monitor:
+
+\begin{itemize}
+\tightlist
+\item
+  fraction of a new observation allocated to beta drift versus residual
+  update;
+\item
+  posterior correlation between beta states and residual state;
+\item
+  sensitivity of signals to multiplying \(Q_\beta\) and \(Q_z\) by
+  factors such as 0.5, 1, and 2;
+\item
+  stability of entry ranking across neighboring hyperparameters;
+\item
+  smoothed decomposition around known credit events;
+\item
+  out-of-sample P\&L attribution to coefficient drift and residual
+  convergence.
+\end{itemize}
+
+A model that generates attractive backtests only when \(Q_\beta\) is
+tuned to a narrow value is not robust.
+
+\subsection{9.5 Event-aware process
+noise}\label{event-aware-process-noise}
+
+A confirmed structural event can justify temporarily increasing process
+noise:
+
+\[
+Q_{\beta,t}
+=
+Q_{\beta,0}\,[1+c\,I_t^{\text{break}}].
+\]
+
+The break indicator can use:
+
+\begin{itemize}
+\tightlist
+\item
+  rating action;
+\item
+  earnings or guidance shock;
+\item
+  M\&A or liability-management event;
+\item
+  large equity gap;
+\item
+  broad simultaneous movement across the issuer's bonds;
+\item
+  CDS repricing;
+\item
+  covenant or legal development.
+\end{itemize}
+
+The increase should follow evidence of a break, not be triggered solely
+by the same residual that the strategy is considering trading.
+
+\section{10. Trade construction}\label{trade-construction}
+
+\subsection{10.1 Statistical coefficients are not face-notional
+weights}\label{statistical-coefficients-are-not-face-notional-weights}
+
+Suppose the target spread relation is
+
+\[
+s_i\approx\alpha+\sum_{j=1}^{m}\beta_j s_j.
+\]
+
+A first-order spread-risk hedge in face notionals \(N_j\) satisfies
+approximately
+
+\[
+N_i\Pi_i\,ds_i
++
+\sum_{j=1}^{m}N_j\Pi_j\,ds_j
+\approx 0.
+\]
+
+If \(ds_i\approx\sum_j\beta_j ds_j\), one starting point is
+
+\[
+N_j
+=
+-\frac{N_i\Pi_i\beta_j}{\Pi_j}.
+\]
+
+These weights then need adjustment for rates DV01, curve slope,
+recovery, currency, issuer, and jump-to-default exposures.
+
+\subsection{10.2 Constrained hedge
+optimization}\label{constrained-hedge-optimization}
+
+Let \(w\) contain target and hedge notionals. A practical hedge solves
+
+\[
+\min_w
+\left\|A^\top w-b\right\|_W^2
++\lambda_{TC}\,\widehat{TC}(w)
++\lambda_L\,w^\top\Omega_Lw,
+\]
+
+subject to gross, concentration, borrow, and inventory limits.
+
+Columns of \(A\) can include:
+
+\begin{itemize}
+\tightlist
+\item
+  rates DV01 by key-rate bucket;
+\item
+  issuer spread level;
+\item
+  issuer curve slope and curvature;
+\item
+  sector/rating factor CS01;
+\item
+  sovereign or country beta;
+\item
+  currency and cross-currency basis;
+\item
+  jump-to-default and recovery exposure.
+\end{itemize}
+
+\subsection{10.3 Strategy mapping}\label{strategy-mapping}
+
+\subsubsection{Bond versus own issuer
+curve}\label{bond-versus-own-issuer-curve}
+
+\textbf{Usefulness of dynamic estimation:} high when the issuer curve
+beta or issue-specific premium drifts slowly.
+
+\textbf{Signal:} pre-update innovation and filtered residual relative to
+a leave-one-out issuer curve.
+
+\textbf{Hedge:} adjacent issuer bonds or issuer CDS plus rates hedges.
+
+\textbf{Primary risk:} the allegedly cheap bond is leading a real issuer
+repricing.
+
+\subsubsection{Same-issuer bond pair}\label{same-issuer-bond-pair}
+
+\textbf{Usefulness:} very high. The dynamic beta is directly
+interpretable as a changing spread hedge ratio.
+
+\textbf{Cointegration:} natural if legal entity, seniority, currency,
+and optionality match.
+
+\textbf{Primary risk:} different covenants, recovery priority, calls, or
+liquidity regimes create a structural spread.
+
+\subsubsection{Three-bond butterfly}\label{three-bond-butterfly}
+
+\textbf{Usefulness:} high. A state-space model can update wing weights
+and isolate a latent belly residual.
+
+\textbf{Cointegration:} Johansen or a constrained stationary combination
+can be useful.
+
+\textbf{Primary risk:} sparse quotes make curvature appear stationary
+when marks are stale.
+
+\subsubsection{Issuer versus sector or peer
+basket}\label{issuer-versus-sector-or-peer-basket}
+
+\textbf{Usefulness:} medium-high. Dynamic issuer/sector beta is
+economically plausible.
+
+\textbf{Cointegration:} weaker than same-issuer relations because
+fundamentals can permanently diverge.
+
+\textbf{Primary risk:} model treats deteriorating fundamentals as
+temporary idiosyncratic widening.
+
+\subsubsection{Rating
+compression/decompression}\label{rating-compressiondecompression}
+
+\textbf{Usefulness:} mainly as a dynamic factor and regime estimator,
+not a bond-level FLS residual.
+
+\textbf{Primary risk:} rating buckets are endogenous to migration and
+composition.
+
+\subsubsection{Cash-CDS basis}\label{cash-cds-basis}
+
+\textbf{Usefulness:} medium-high for a dynamic mapping between cash
+par-adjusted spread and CDS curve.
+
+\textbf{Primary risk:} funding, deliverability, cheapest-to-deliver,
+recovery, and maturity mismatch are structural, not observation noise.
+
+\section{11. Critical evaluation of the FLS
+paper}\label{critical-evaluation-of-the-fls-paper}
+
+\subsection{11.1 What it genuinely
+contributes}\label{what-it-genuinely-contributes}
+
+The paper contributes:
+
+\begin{itemize}
+\tightlist
+\item
+  a parsimonious dynamic-regression objective;
+\item
+  an online recursive implementation;
+\item
+  an algebraic connection to Kalman filtering;
+\item
+  coefficient and forecast uncertainty;
+\item
+  a way to combine dimensionality reduction with dynamic regression.
+\end{itemize}
+
+Those ideas are directly useful as estimation machinery.
+
+\subsection{11.2 What it does not
+establish}\label{what-it-does-not-establish}
+
+It does not establish:
+
+\begin{itemize}
+\tightlist
+\item
+  a survival-based credit valuation framework;
+\item
+  par-adjusted spread or RPV01 economics;
+\item
+  cointegration of non-stationary spread levels;
+\item
+  an estimated residual half-life;
+\item
+  a cost-aware entry threshold;
+\item
+  a self-financing market-neutral package;
+\item
+  robustness in a point-in-time corporate-bond universe.
+\end{itemize}
+
+\subsection{11.3 Its empirical spread is not a cointegrating
+error}\label{its-empirical-spread-is-not-a-cointegrating-error}
+
+The paper's trading spread is an unexplained contemporaneous return:
+
+\[
+s_t=a_t-r_t^\top\beta_t.
+\]
+
+That quantity can be useful for a directional forecast. It is not a
+tested stationary level relation. Calling it fair value or statistical
+arbitrage requires additional economic and econometric evidence.
+
+\subsection{11.4 Mean reversion is assumed by the sign
+rule}\label{mean-reversion-is-assumed-by-the-sign-rule}
+
+The trading decision is essentially
+
+\[
+\operatorname{position}_t=-\operatorname{sign}(s_t).
+\]
+
+An arbitrarily small residual receives the same direction as a large
+residual. There is no estimated \(\phi\), \(\kappa\), half-life,
+convergence probability, or cost hurdle.
+
+\subsection{11.5 Backtest weaknesses}\label{backtest-weaknesses}
+
+The main weaknesses are:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the explanatory universe uses the S\&P 500 constituent list observed
+  in March 2007, then selects 432 stocks with complete 1997-2005
+  histories, creating survivorship and ex-post-universe bias;
+\item
+  results are gross and transaction costs are assumed negligible despite
+  potentially frequent full reversals;
+\item
+  the smoothness parameter is explored over a grid without a fully
+  nested walk-forward holdout;
+\item
+  only the S\&P futures contract is traded, not the explanatory stock
+  basket, so the experiment is not a demonstrated neutral arbitrage;
+\item
+  incremental PCA maximizes predictor variance, not fair-value
+  relevance, convergence, or tradability;
+\item
+  the system can use a high-dimensional return relation that has no
+  direct economic hedge mapping.
+\end{enumerate}
+
+\subsection{11.6 Correct interpretation}\label{correct-interpretation}
+
+The backtest should be viewed as an algorithm demonstration. The paper
+supports the claim that FLS can update a dynamic regression efficiently.
+It does not support the stronger claim that the estimated residual is a
+durable, implementable convergence premium.
+
+\section{12. Estimation, tuning, and numerical
+implementation}\label{estimation-tuning-and-numerical-implementation}
+
+\subsection{12.1 Hyperparameters}\label{hyperparameters}
+
+The core hyperparameters are:
+
+\begin{itemize}
+\tightlist
+\item
+  state-transition coefficients \(\Phi_\beta\) and \(\phi_z\);
+\item
+  process covariance \(Q_\beta\) and \(q_z\);
+\item
+  observation-variance model \(R_{i,t}\);
+\item
+  long-run coefficient means \(\bar\beta\);
+\item
+  residual mean \(\mu_z\);
+\item
+  robust-observation parameters or change-point probabilities.
+\end{itemize}
+
+\subsection{12.2 Selection methods}\label{selection-methods}
+
+Candidate methods include:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  maximum innovation likelihood;
+\item
+  EM for linear Gaussian state-space models;
+\item
+  Bayesian priors with MCMC or variational inference;
+\item
+  discount-factor parameterization;
+\item
+  nested walk-forward selection on net convergence P\&L;
+\item
+  hierarchical empirical Bayes across bonds.
+\end{enumerate}
+
+No single objective is sufficient. Likelihood selects a data model,
+while the trading strategy needs stable net economic forecasts.
+
+\subsection{12.3 Q/R confounding}\label{qr-confounding}
+
+A volatile observed series can be explained by large process noise \(Q\)
+or large observation noise \(R\). Bond liquidity features help identify
+\(R\). Economic timescale restrictions help identify \(Q_\beta\) versus
+\(q_z\).
+
+Recommended controls:
+
+\begin{itemize}
+\tightlist
+\item
+  estimate the \(R\) feature model on quote/trade revision data where
+  possible;
+\item
+  set floors and caps for \(R\);
+\item
+  constrain beta process noise hierarchically;
+\item
+  use simulation recovery tests;
+\item
+  compare filtered and smoothed decompositions;
+\item
+  evaluate innovation variance by liquidity decile.
+\end{itemize}
+
+\subsection{12.4 State constraints}\label{state-constraints}
+
+Useful transformations include:
+
+\[
+\phi=\tanh(\psi)
+\]
+
+to enforce \(|\phi|<1\), and
+
+\[
+Q=LL^\top
+\]
+
+to enforce positive semidefiniteness.
+
+If the issuer beta should remain positive and close to one, model
+
+\[
+\log\beta_t
+\]
+
+or a bounded transformed state, rather than unconstrained Gaussian beta,
+when the added nonlinearity is justified.
+
+\subsection{12.5 Initialization}\label{initialization}
+
+Possible initialization:
+
+\begin{itemize}
+\tightlist
+\item
+  estimate static coefficients on a minimum warm-up window;
+\item
+  set \(\widehat\beta_{0|0}\) to economically motivated priors such as
+  issuer beta one;
+\item
+  use diffuse but finite covariance \(P_0\);
+\item
+  initialize residual mean and persistence from a pooled panel;
+\item
+  do not trade until posterior uncertainty and innovation diagnostics
+  pass minimum thresholds.
+\end{itemize}
+
+\subsection{12.6 Asynchronous
+observations}\label{asynchronous-observations}
+
+Issuer bonds do not update simultaneously. A daily panel can falsely
+create lead-lag and mean reversion. Better options include:
+
+\begin{itemize}
+\tightlist
+\item
+  event-time updates whenever a valid quote or trade arrives;
+\item
+  daily snapshots with quote-age-dependent \(R\);
+\item
+  nowcasting common factors from liquid CDS, index, rates, and equity
+  variables;
+\item
+  filtering each bond separately against synchronized factor states;
+\item
+  excluding pairs with systematically mismatched mark timing.
+\end{itemize}
+
+\subsection{12.7 Numerical stability}\label{numerical-stability}
+
+For production:
+
+\begin{itemize}
+\tightlist
+\item
+  use Cholesky or square-root filters when state dimension is material;
+\item
+  symmetrize covariance matrices after updates;
+\item
+  apply eigenvalue floors only with logging and diagnostics;
+\item
+  use Joseph updates;
+\item
+  avoid direct matrix inversion where linear solves suffice;
+\item
+  test missing data, duplicate timestamps, and extreme \(R\) explicitly;
+\item
+  persist both predicted and filtered states for auditability.
+\end{itemize}
+
+\section{13. Online algorithm}\label{online-algorithm}
+
+\subsection{13.1 Daily or event-time
+filter}\label{daily-or-event-time-filter}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ observation }\KeywordTok{in}\NormalTok{ ordered\_observations:}
+\NormalTok{    i, t }\OperatorTok{=}\NormalTok{ observation.bond\_id, observation.timestamp}
+
+    \CommentTok{\# 1. Build economically valid target and predictors.}
+\NormalTok{    y }\OperatorTok{=}\NormalTok{ par\_adjusted\_spread(observation)}
+\NormalTok{    x }\OperatorTok{=}\NormalTok{ build\_leave\_one\_out\_features(i, t)}
+
+    \CommentTok{\# 2. Predict state.}
+\NormalTok{    a\_pred }\OperatorTok{=}\NormalTok{ c[i] }\OperatorTok{+}\NormalTok{ G[i] }\OperatorTok{@}\NormalTok{ a\_filt[i]}
+\NormalTok{    P\_pred }\OperatorTok{=}\NormalTok{ G[i] }\OperatorTok{@}\NormalTok{ P\_filt[i] }\OperatorTok{@}\NormalTok{ G[i].T }\OperatorTok{+}\NormalTok{ Q[i, t]}
+
+    \CommentTok{\# 3. Build bond{-}date measurement variance.}
+\NormalTok{    R }\OperatorTok{=}\NormalTok{ liquidity\_measurement\_variance(i, t, observation)}
+
+    \CommentTok{\# 4. Pre{-}update innovation and standardized surprise.}
+\NormalTok{    H }\OperatorTok{=}\NormalTok{ concatenate([x, [}\FloatTok{1.0}\NormalTok{]])}
+\NormalTok{    v }\OperatorTok{=}\NormalTok{ y }\OperatorTok{{-}}\NormalTok{ H }\OperatorTok{@}\NormalTok{ a\_pred}
+\NormalTok{    F }\OperatorTok{=}\NormalTok{ H }\OperatorTok{@}\NormalTok{ P\_pred }\OperatorTok{@}\NormalTok{ H.T }\OperatorTok{+}\NormalTok{ R}
+\NormalTok{    z\_innov }\OperatorTok{=}\NormalTok{ v }\OperatorTok{/}\NormalTok{ sqrt(F)}
+
+    \CommentTok{\# 5. Record signal before using the observation to update equilibrium.}
+\NormalTok{    store\_predicted\_state(i, t, a\_pred, P\_pred, v, F, z\_innov)}
+
+    \CommentTok{\# 6. Robust data{-}quality and event checks.}
+    \ControlFlowTok{if}\NormalTok{ observation.invalid:}
+\NormalTok{        a\_filt[i], P\_filt[i] }\OperatorTok{=}\NormalTok{ a\_pred, P\_pred}
+        \ControlFlowTok{continue}
+
+    \CommentTok{\# 7. Update.}
+\NormalTok{    K }\OperatorTok{=}\NormalTok{ (P\_pred }\OperatorTok{@}\NormalTok{ H.T) }\OperatorTok{/}\NormalTok{ F}
+\NormalTok{    a\_filt[i] }\OperatorTok{=}\NormalTok{ a\_pred }\OperatorTok{+}\NormalTok{ K }\OperatorTok{*}\NormalTok{ v}
+\NormalTok{    I }\OperatorTok{=}\NormalTok{ identity(P\_pred.shape[}\DecValTok{0}\NormalTok{])}
+\NormalTok{    P\_filt[i] }\OperatorTok{=}\NormalTok{ ((I }\OperatorTok{{-}}\NormalTok{ outer(K, H)) }\OperatorTok{@}\NormalTok{ P\_pred }\OperatorTok{@}
+\NormalTok{                 (I }\OperatorTok{{-}}\NormalTok{ outer(K, H)).T }\OperatorTok{+}\NormalTok{ outer(K, K) }\OperatorTok{*}\NormalTok{ R)}
+
+    \CommentTok{\# 8. Compute posterior residual, convergence probability, and net P\&L.}
+\NormalTok{    residual }\OperatorTok{=}\NormalTok{ extract\_residual\_state(a\_filt[i])}
+\NormalTok{    q\_h }\OperatorTok{=}\NormalTok{ expected\_convergence\_fraction(i, t, horizon)}
+\NormalTok{    rv\_pnl }\OperatorTok{=}\NormalTok{ rpv01(i, t) }\OperatorTok{*}\NormalTok{ q\_h }\OperatorTok{*}\NormalTok{ residual}
+\NormalTok{    net\_alpha }\OperatorTok{=}\NormalTok{ carry\_roll(i, t, horizon) }\OperatorTok{+}\NormalTok{ rv\_pnl }\OperatorTok{{-}}\NormalTok{ all\_in\_cost(i, t)}
+
+    \CommentTok{\# 9. Pass eligible signals to hedge and portfolio construction.}
+    \ControlFlowTok{if}\NormalTok{ eligible(i, t, z\_innov, residual, net\_alpha):}
+\NormalTok{        submit\_candidate(i, t, net\_alpha)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{13.2 Mean-reversion monitor}\label{mean-reversion-monitor}
+
+For the time-varying AR state, calculate
+
+\[
+p^{MR}_{i,t}=\Pr(|B_{i,t}|<1\mid\mathcal F_t).
+\]
+
+Suggested controls:
+
+\begin{itemize}
+\tightlist
+\item
+  full eligibility when \(p^{MR}_{i,t}\ge 0.95\);
+\item
+  reduced sizing in an intermediate band;
+\item
+  no new trades when the posterior interval overlaps or exceeds the unit
+  circle materially;
+\item
+  forced review when \(B_t\) jumps or the innovation likelihood
+  collapses.
+\end{itemize}
+
+\subsection{13.3 Signal-to-trade gate}\label{signal-to-trade-gate}
+
+A candidate trade should pass all of:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  valid par-adjusted spread and leave-one-out curve;
+\item
+  adequate quote/trade quality;
+\item
+  sufficiently large pre-update standardized innovation;
+\item
+  latent residual consistent with the innovation direction;
+\item
+  posterior mean-reversion probability above threshold;
+\item
+  expected convergence P\&L above all-in cost and risk buffer;
+\item
+  executable hedge with acceptable residual factor exposures;
+\item
+  no structural-event veto;
+\item
+  position and liquidity limits.
+\end{enumerate}
+
+\section{14. Research and validation
+design}\label{research-and-validation-design}
+
+\subsection{14.1 Model comparison ladder}\label{model-comparison-ladder}
+
+At minimum compare:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  static beta plus rolling residual z-score;
+\item
+  static beta plus AR/OU residual;
+\item
+  rolling OLS beta plus AR/OU residual;
+\item
+  FLS/Kalman dynamic beta without explicit residual state;
+\item
+  dynamic beta plus explicit AR residual state;
+\item
+  dynamic beta, residual state, and bond-date \(R_{i,t}\);
+\item
+  robust or change-point extension.
+\end{enumerate}
+
+The more complex model should survive an economic ablation test. It
+should improve net out-of-sample performance, calibration, and
+stability, not merely in-sample fit.
+
+\subsection{14.2 Point-in-time
+requirements}\label{point-in-time-requirements}
+
+The historical system must preserve:
+
+\begin{itemize}
+\tightlist
+\item
+  bond universe and terms available on each date;
+\item
+  ratings and sector classifications as then known;
+\item
+  amount outstanding and index membership;
+\item
+  calls, tenders, exchanges, defaults, and recoveries;
+\item
+  issuer curve constituents;
+\item
+  quote and trade timestamps;
+\item
+  executable bid and offer sides;
+\item
+  CDS contract terms and deliverability;
+\item
+  financing and borrow availability.
+\end{itemize}
+
+\subsection{14.3 Nested walk-forward
+design}\label{nested-walk-forward-design}
+
+For every test date:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  fit curve parameters using only past information;
+\item
+  tune state-space hyperparameters inside the training window;
+\item
+  estimate mean-reversion parameters without future data;
+\item
+  generate the pre-update signal;
+\item
+  apply realistic execution lag and costs;
+\item
+  keep a final untouched holdout for model selection discipline.
+\end{enumerate}
+
+\subsection{14.4 Statistical diagnostics}\label{statistical-diagnostics}
+
+The standardized innovations should be tested for:
+
+\begin{itemize}
+\tightlist
+\item
+  zero mean;
+\item
+  unit variance by liquidity bucket;
+\item
+  residual serial correlation;
+\item
+  residual correlation with omitted factors;
+\item
+  tail behavior and outlier frequency;
+\item
+  stability across market regimes;
+\item
+  calibration of predictive intervals.
+\end{itemize}
+
+\subsection{14.5 Trading diagnostics}\label{trading-diagnostics}
+
+Report:
+
+\begin{itemize}
+\tightlist
+\item
+  gross and net convergence P\&L;
+\item
+  carry, rolldown, RV, transaction-cost, funding, and hedge attribution;
+\item
+  hit rate and average payoff by signal decile;
+\item
+  holding period and first-passage distribution;
+\item
+  maximum adverse excursion;
+\item
+  turnover and capacity;
+\item
+  performance by liquidity, rating, sector, maturity, and strategy type;
+\item
+  performance around rating actions, earnings, new issues, and market
+  stress;
+\item
+  residual rates, issuer, sector, and jump-to-default exposure.
+\end{itemize}
+
+\subsection{14.6 Simulation recovery
+tests}\label{simulation-recovery-tests}
+
+Generate data with known:
+
+\begin{itemize}
+\tightlist
+\item
+  beta drift speed;
+\item
+  residual half-life;
+\item
+  liquidity-dependent \(R\);
+\item
+  missing observations;
+\item
+  structural breaks;
+\item
+  event jumps.
+\end{itemize}
+
+Then test whether the estimator recovers:
+
+\begin{itemize}
+\tightlist
+\item
+  the slow beta path;
+\item
+  the latent residual;
+\item
+  correct innovation variance;
+\item
+  correct mean-reversion eligibility;
+\item
+  stable expected-convergence forecasts.
+\end{itemize}
+
+A model that cannot separate beta drift from residual mean reversion in
+controlled simulation should not be trusted on noisy bond data.
+
+\section{15. Incremental integration
+sequence}\label{incremental-integration-sequence}
+
+\subsection{Stage 1: innovation-only
+overlay}\label{stage-1-innovation-only-overlay}
+
+Keep the existing leave-one-out curve residual. Add bond-date
+measurement variance and compute a liquidity-adjusted standardized
+surprise. Do not yet introduce dynamic betas.
+
+\textbf{Deliverables}
+
+\begin{itemize}
+\tightlist
+\item
+  \(R_{i,t}\) model;
+\item
+  pre-update-equivalent standardized residual using fixed fair value;
+\item
+  calibration by liquidity bucket;
+\item
+  after-cost event study.
+\end{itemize}
+
+\subsection{Stage 2: slow dynamic intercept and issuer
+beta}\label{stage-2-slow-dynamic-intercept-and-issuer-beta}
+
+Add only two dynamic states:
+
+\[
+\alpha_{i,t},\qquad \beta^{\text{issuer}}_{i,t}.
+\]
+
+Anchor issuer beta near one and require slow drift.
+
+\textbf{Success criterion:} improved forecast calibration and net
+convergence P\&L without materially reducing signal breadth.
+
+\subsection{Stage 3: explicit latent AR
+residual}\label{stage-3-explicit-latent-ar-residual}
+
+Add \(z_{i,t}\) with pooled persistence. Use \(q(h)=1-\phi^h\) in
+expected P\&L.
+
+\textbf{Success criterion:} horizon forecasts match realized closure by
+entry bucket.
+
+\subsection{Stage 4: dynamic mean-reversion
+monitor}\label{stage-4-dynamic-mean-reversion-monitor}
+
+Add time-varying \(B_t\) or regime-dependent persistence. Use posterior
+\(\Pr(|B_t|<1)\) as an eligibility gate.
+
+\textbf{Success criterion:} fewer losses during structural breaks
+without excessive suppression of valid convergence trades.
+
+\subsection{Stage 5: strategy-specific hedge
+ratios}\label{stage-5-strategy-specific-hedge-ratios}
+
+Deploy dynamic hedge ratios first in same-issuer pairs and butterflies,
+where the economic mapping is clearest.
+
+\textbf{Success criterion:} lower residual issuer-level and curve-factor
+P\&L without unacceptable turnover.
+
+\subsection{Stage 6: hierarchical multi-factor
+equilibrium}\label{stage-6-hierarchical-multi-factor-equilibrium}
+
+Add sector, market, sovereign, and liquidity-premium states only after
+simpler variants are stable.
+
+\textbf{Success criterion:} robust gains across untouched regimes and
+parameter neighborhoods.
+
+\section{16. Decision rules}\label{decision-rules}
+
+\subsection{Use FLS/Kalman when}\label{use-flskalman-when}
+
+\begin{itemize}
+\tightlist
+\item
+  the economic relation is clear but its beta plausibly drifts;
+\item
+  observations arrive sequentially and with different reliability;
+\item
+  uncertainty is needed for signal scaling;
+\item
+  a hedge ratio must be updated online;
+\item
+  missing observations are common;
+\item
+  the relation is tradable after explicit hedge construction.
+\end{itemize}
+
+\subsection{Prefer a static model
+when}\label{prefer-a-static-model-when}
+
+\begin{itemize}
+\tightlist
+\item
+  the economic coefficient should be exactly one;
+\item
+  the available history is too short to distinguish drift from noise;
+\item
+  dynamic beta materially erases residual signals;
+\item
+  the dynamic model improves likelihood but not out-of-sample
+  convergence;
+\item
+  the hedge ratio is dominated by RPV01 and hard risk constraints rather
+  than statistical beta.
+\end{itemize}
+
+\subsection{Do not trade when}\label{do-not-trade-when}
+
+\begin{itemize}
+\tightlist
+\item
+  posterior mean-reversion probability is weak;
+\item
+  the residual is explained by a credit event or structural term
+  difference;
+\item
+  the quote is stale and the signal disappears under plausible \(R\);
+\item
+  all-in expected P\&L is below costs plus a model-risk buffer;
+\item
+  the hedge package is unavailable or leaves material issuer/factor
+  risk;
+\item
+  the signal depends on smoothed or otherwise future-informed estimates.
+\end{itemize}
+
+\section{17. Conclusions}\label{conclusions}
+
+The flexible-least-squares idea is accretive to the spread-curve
+framework in a specific and bounded role. It provides dynamic hedge
+ratios, online equilibrium updates, and forecast uncertainty. The Kalman
+form also gives a principled place for per-bond, per-date liquidity
+measurement through \(R_{i,t}\).
+
+It does not create an economic anchor. That remains the survival curve,
+par-adjusted spread, and leave-one-out fair value. It does not establish
+cointegration. That requires level relations, error correction, and
+stability evidence. It does not measure convergence by itself. That
+requires AR, OU, direct-horizon, first-passage, or dynamic
+mean-reversion analysis. It does not produce a neutral trade. That
+requires RPV01-based notionals and explicit factor constraints.
+
+The preferred production architecture is therefore:
+
+\[
+\boxed{
+\begin{gathered}
+\text{economic curve}
+\rightarrow
+\text{slow dynamic equilibrium}
+\rightarrow
+\text{fast latent residual}\\
+\rightarrow
+\text{liquidity-aware innovation}
+\rightarrow
+\text{convergence forecast}
+\rightarrow
+\text{costed hedged trade}
+\end{gathered}
+}
+\]
+
+\section{Appendix A. Full weighted FLS and state-space
+equivalence}\label{appendix-a.-full-weighted-fls-and-state-space-equivalence}
+
+Consider
+
+\[
+y_t=H_t a_t+v_t,
+\qquad v_t\sim N(0,R_t),
+\]
+
+\[
+a_t=G_ta_{t-1}+c_t+w_t,
+\qquad w_t\sim N(0,Q_t).
+\]
+
+Conditional on \(a_0\), the negative log joint density of \(a_{1:T}\)
+and \(y_{1:T}\) is, up to constants,
+
+\[
+\begin{aligned}
+\mathcal J(a_{1:T})
+={}&
+\frac12\sum_{t=1}^{T}
+(y_t-H_ta_t)^\top R_t^{-1}(y_t-H_ta_t)\\
+&+
+\frac12\sum_{t=1}^{T}
+(a_t-G_ta_{t-1}-c_t)^\top Q_t^{-1}
+(a_t-G_ta_{t-1}-c_t).
+\end{aligned}
+\]
+
+This is weighted flexible least squares. The Gaussian posterior is also
+Gaussian, so the path minimizer is the smoothed posterior mean.
+
+For the paper's model,
+
+\[
+G_t=I,
+\qquad c_t=0,
+\qquad R_t=1,
+\qquad Q_t=\mu^{-1}I.
+\]
+
+Substitution gives
+
+\[
+2\mathcal J
+=
+\sum_t(y_t-x_t^\top\beta_t)^2
++
+\mu\sum_t\|\beta_t-\beta_{t-1}\|^2.
+\]
+
+\section{Appendix B. Augmented credit filter
+equations}\label{appendix-b.-augmented-credit-filter-equations}
+
+Let
+
+\[
+a_t=
+\begin{bmatrix}
+\beta_t\\z_t
+\end{bmatrix},
+\qquad
+H_t=\begin{bmatrix}x_t^\top&1\end{bmatrix}.
+\]
+
+With
+
+\[
+G=
+\begin{bmatrix}
+\Phi_\beta&0\\0&\phi_z
+\end{bmatrix},
+\qquad
+c=
+\begin{bmatrix}
+(I-\Phi_\beta)\bar\beta\\(1-\phi_z)\mu_z
+\end{bmatrix},
+\]
+
+the recursion is
+
+\[
+a^-_t=c+Ga_{t-1},
+\]
+
+\[
+P^-_t=GP_{t-1}G^\top+Q_t,
+\]
+
+\[
+v_t=y_t-H_ta^-_t,
+\]
+
+\[
+F_t=H_tP^-_tH_t^\top+R_t,
+\]
+
+\[
+K_t=P^-_tH_t^\top F_t^{-1},
+\]
+
+\[
+a_t=a^-_t+K_tv_t,
+\]
+
+\[
+P_t=(I-K_tH_t)P^-_t(I-K_tH_t)^\top+K_tR_tK_t^\top.
+\]
+
+For a multi-bond observation vector, replace scalar \(y_t\) and \(R_t\)
+with vector and matrix forms. Cross-bond observation-error correlations
+should be introduced only when supported by common marking methodology
+or dealer-source evidence.
+
+\section{Appendix C. Time-varying AR discount-factor
+recursion}\label{appendix-c.-time-varying-ar-discount-factor-recursion}
+
+For
+
+\[
+y_t=F_t^\top\theta_t+\epsilon_t,
+\qquad
+\theta_t=\Phi\theta_{t-1}+\nu_t,
+\]
+
+with \(\epsilon_t\sim N(0,\sigma^2)\) and
+\(\nu_t\sim N(0,\sigma^2V_t)\), the conditional Kalman recursion is
+
+\[
+R_t=\Phi P_{t-1}\Phi^\top+V_t,
+\]
+
+\[
+Q_t=F_t^\top R_tF_t+1,
+\]
+
+\[
+e_t=y_t-F_t^\top\Phi m_{t-1},
+\]
+
+\[
+K_t=R_tF_t/Q_t,
+\]
+
+\[
+m_t=\Phi m_{t-1}+K_te_t,
+\]
+
+\[
+P_t=R_t-K_tK_t^\top Q_t.
+\]
+
+With the conjugate variance update used in the follow-up paper,
+
+\[
+r_t=y_t-F_t^\top m_t,
+\]
+
+\[
+n_t=n_{t-1}+1,
+\]
+
+\[
+d_t=d_{t-1}+r_te_t,
+\]
+
+\[
+S_t=d_t/n_t.
+\]
+
+The one-step predictive distribution becomes Student-\(t\), which gives
+heavier-tailed standardized forecast errors than the Gaussian filter.
+
+\section{Appendix D. Expected P\&L and
+risk}\label{appendix-d.-expected-pl-and-risk}
+
+For residual \(z_t\) with AR persistence \(\phi\) and horizon \(h\),
+
+\[
+\mathbb E_t[\Delta z_{t,h}]
+=
+-(1-\phi^h)(z_t-\mu).
+\]
+
+For a long cheap bond, where positive \(z_t\) means wide/cheap, expected
+price convergence is approximately
+
+\[
+\mathbb E_t[\Delta P^{RV}_{i,h}]
+=
+100\,\Pi_{i,t+h}(1-\phi^h)(z_{i,t}-\mu_i).
+\]
+
+The residual forecast variance is
+
+\[
+\sigma^2_{z,h}
+=
+\sigma_\eta^2\frac{1-\phi^{2h}}{1-\phi^2}.
+\]
+
+A simple uncertainty-adjusted score is
+
+\[
+S_{i,t}(h)
+=
+\frac{
+\mathrm{Carry}_{i,t}(h)+\mathrm{Rolldown}_{i,t}(h)
++100\Pi_{i,t+h}(1-\phi_i^h)(z_{i,t}-\mu_i)
+-\mathrm{Cost}_{i,t}(h)
+}
+{\sqrt{\widehat{\operatorname{Var}}(P\&L_{i,t}(h))}}.
+\]
+
+\section{Appendix E. Minimum test
+matrix}\label{appendix-e.-minimum-test-matrix}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required variants
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Equilibrium & fixed coefficient; rolling OLS; random-walk beta;
+mean-reverting beta \\
+Residual & observed error; latent AR(1); OU with irregular time;
+time-varying AR \\
+Liquidity & no adjustment; fair-value premium only; \(R_{i,t}\) only;
+both \\
+Signal & raw residual; rolling z-score; pre-update innovation; posterior
+latent residual; expected net P\&L \\
+Hyperparameters & likelihood; pooled panel; nested P\&L selection;
+Bayesian shrinkage \\
+Execution & mid; executable side; delayed fill; stochastic slippage \\
+Hedge & statistical beta; RPV01; full factor-constrained optimizer \\
+Validation & random split prohibited; rolling walk-forward; crisis
+holdout; event holdout \\
+\end{longtable}
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Martin, R. J. (2024). \emph{The Credit Spread Curve I: Fundamental
+  Concepts, Fitting, Par-Adjusted Spread, and Expected Return}.
+  arXiv:2201.01330.
+\item
+  Montana, G., Triantafyllopoulos, K., and Tsagaris, T. (2009).
+  \emph{Flexible Least Squares for Temporal Data Mining and Statistical
+  Arbitrage}. Expert Systems with Applications, 36(2), 2819-2830.
+  arXiv:0709.3884.
+\item
+  Triantafyllopoulos, K., and Montana, G. (2011). \emph{Dynamic Modeling
+  of Mean-Reverting Spreads for Statistical Arbitrage}. Computational
+  Management Science, 8, 23-49. arXiv:0808.1710.
+\item
+  Kalman, R. E. (1960). \emph{A New Approach to Linear Filtering and
+  Prediction Problems}. Journal of Basic Engineering, 82, 35-45.
+\item
+  Durbin, J., and Koopman, S. J. (2012). \emph{Time Series Analysis by
+  State Space Methods}. Oxford University Press.
+\item
+  West, M., and Harrison, J. (1997). \emph{Bayesian Forecasting and
+  Dynamic Models}. Springer.
+\item
+  Engle, R. F., and Granger, C. W. J. (1987). \emph{Co-Integration and
+  Error Correction: Representation, Estimation, and Testing}.
+  Econometrica, 55, 251-276.
+\item
+  Johansen, S. (1991). \emph{Estimation and Hypothesis Testing of
+  Cointegration Vectors in Gaussian Vector Autoregressive Models}.
+  Econometrica, 59, 1551-1580.
+\item
+  Elliott, R. J., van der Hoek, J., and Malcolm, W. P. (2005).
+  \emph{Pairs Trading}. Quantitative Finance, 5, 271-276.
+\end{enumerate}
+
+\end{document}
